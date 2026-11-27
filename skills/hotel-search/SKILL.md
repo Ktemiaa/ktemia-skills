@@ -114,7 +114,9 @@ With two or more sites, `bestOption` on each hotel is the cheapest among them, a
 python3 scripts/ktemia.py details <searchToken> <hotel id>
 ```
 
-Each option includes `providerUrl`, the seller's booking page. Give the user the link as returned; do not edit the query string. A null URL means that seller did not resolve. `reviews` on this call is up to five recent guest reviews. Make clear they book on the seller's site, and that prices can change after the search.
+Each option includes `providerUrl`, a link that opens the seller's own booking page for that rate. Give the user the link exactly as returned: opening it redirects to the seller. A link lasts an hour; after that it reports that the deal expired, so run a fresh search rather than reusing an old link.
+
+Each option quotes two amounts: `price` is before taxes and `total` includes them. Sellers advertise one or the other, so when comparing against a seller's page, compare the matching figure. `reviews` on this call is up to five recent guest reviews. Make clear they book on the seller's site, and that prices can change after the search.
 
 ### 6. More reviews
 

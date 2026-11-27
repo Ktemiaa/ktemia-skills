@@ -115,7 +115,7 @@ Both filters can be sent together. Narrowing can return nothing, which is a real
 python3 scripts/ktemia.py details <searchToken> <car id>
 ```
 
-Each option includes `providerUrl`, the seller's booking page. Give the user the link as returned; do not edit the query string. A null URL means that seller did not resolve. Make clear they book on the seller's site, and that prices can change after the search.
+Each option includes `providerUrl`, a link that opens the seller's own booking page for that hire. Give the user the link exactly as returned: opening it redirects to the seller. A link lasts an hour; after that it reports that the deal expired, so run a fresh search rather than reusing an old link. Make clear they book on the seller's site, and that prices can change after the search.
 
 ## Errors
 

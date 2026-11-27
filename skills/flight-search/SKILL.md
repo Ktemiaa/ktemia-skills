@@ -103,7 +103,7 @@ Up to 20 itineraries per page, already sorted. Show the user a short list: times
 python3 scripts/ktemia.py details <searchToken> <flight id>
 ```
 
-Each fare includes `providerUrl`, the seller's booking page. Give the user the link as returned; do not edit the query string. Make clear they book on the seller's site, and that prices can change after the search.
+Each fare includes `providerUrl`, a link that opens the seller's own booking page for that fare. Give the user the link exactly as returned: opening it redirects to the seller. A link lasts an hour; after that it reports that the deal expired, so run a fresh search rather than reusing an old link. Make clear they book on the seller's site, and that prices can change after the search.
 
 ## Errors
 
