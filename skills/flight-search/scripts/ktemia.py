@@ -103,6 +103,9 @@ def summarize_details(details):
                 "price": o.get("formattedPrice"),
                 "totalPrice": o.get("formattedTotalPrice"),
                 "providerUrl": o.get("providerUrl"),
+                # The site the click link lands on, so the answer can say where
+                # the traveller ends up before they open it.
+                "providerDomain": o.get("providerDomain"),
             }
             for o in details.get("bookingOptions", [])
         ],

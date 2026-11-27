@@ -117,6 +117,8 @@ python3 scripts/ktemia.py details <searchToken> <car id>
 
 Each option includes `providerUrl`, a link that opens the seller's own booking page for that hire. Give the user the link exactly as returned: opening it redirects to the seller. A link lasts an hour; after that it reports that the deal expired, so run a fresh search rather than reusing an old link. Make clear they book on the seller's site, and that prices can change after the search.
 
+`providerDomain` names the site that link lands on, when it is known. Use it to say where the user is going before they click ("books on www.hertz.com"). When it is absent the seller is still fine - the link resolves on the click - so don't treat it as a problem or guess a site from the seller's name. An option with no `providerUrl` at all cannot be handed off: offer another seller.
+
 ## Errors
 
 The script prints the API error and exits non-zero. Common codes:
@@ -125,6 +127,7 @@ The script prints the API error and exits non-zero. Common codes:
 - `DATE_IN_PAST`: ask for a future date.
 - `NO_RESULTS` (404): nothing published for that place and those dates. Suggest nearby dates or a different desk, and ask before searching again.
 - `SEARCH_EXPIRED` (410): the 60-minute token is gone. Start a new search.
+- `BOOKING_LINK_EXPIRED` (410): what the user sees if they open a `providerUrl` more than an hour after the search. Run the search again and give them a fresh link.
 - `MISSING_API_KEY` / `INVALID_API_KEY` (401): the key is missing or wrong.
 - `QUOTA_EXCEEDED` (429): the month's allowance is gone. Stop, tell the user, and do not retry - it will not succeed again until the quota resets. `scripts/ktemia.py quota` still works and shows when that is.
 - `RATE_LIMIT_EXCEEDED` (429): too fast, not out of allowance. Wait for `Retry-After` and continue. Do not retry in a loop.

@@ -132,6 +132,9 @@ def summarize_details(details):
             "price": money(option.get("totalPrice") or option.get("price")),
             "perDay": money(option.get("perDay")),
             "providerUrl": option.get("providerUrl"),
+            # The site the click link lands on, so the answer can say where
+            # the traveller ends up before they open it.
+            "providerDomain": option.get("providerDomain"),
         })
     return {"resultId": details.get("resultId"), "bookingOptions": options}
 

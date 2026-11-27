@@ -116,6 +116,8 @@ python3 scripts/ktemia.py details <searchToken> <hotel id>
 
 Each option includes `providerUrl`, a link that opens the seller's own booking page for that rate. Give the user the link exactly as returned: opening it redirects to the seller. A link lasts an hour; after that it reports that the deal expired, so run a fresh search rather than reusing an old link.
 
+`providerDomain` names the site that link lands on, when it is known. Use it to say where the user is going before they click ("books on www.booking.com"). When it is absent the seller is still fine - the link resolves on the click - so don't treat it as a problem or guess a site from the seller's name. An option with no `providerUrl` at all cannot be handed off: offer another seller.
+
 Each option quotes two amounts: `price` is before taxes and `total` includes them. Sellers advertise one or the other, so when comparing against a seller's page, compare the matching figure. `reviews` on this call is up to five recent guest reviews. Make clear they book on the seller's site, and that prices can change after the search.
 
 ### 6. More reviews
@@ -139,6 +141,7 @@ The script prints the API error and exits non-zero. Common codes:
 - `NO_RESULTS` (404): nothing published for that place and those dates. No token is returned.
 - `NO_MORE_RESULTS` (404): that results page is past the end.
 - `SEARCH_EXPIRED` (410): the 60-minute token is gone. Start a new search. Reviews do not use the token and keep working.
+- `BOOKING_LINK_EXPIRED` (410): what the user sees if they open a `providerUrl` more than an hour after the search. Run the search again and give them a fresh link.
 - `INVALID_HOTEL_ID`: the reviews id must be digits.
 - `MISSING_API_KEY` / `INVALID_API_KEY` (401): the key is missing or wrong.
 - `QUOTA_EXCEEDED` (429): the month's allowance is gone. Stop, tell the user, and do not retry - it will not succeed again until the quota resets. `scripts/ktemia.py quota` still works and shows when that is.
