@@ -145,7 +145,7 @@ The script prints the API error and exits non-zero. Common codes:
 - `INVALID_HOTEL_ID`: the reviews id must be digits.
 - `MISSING_API_KEY` / `INVALID_API_KEY` (401): the key is missing or wrong.
 - `QUOTA_EXCEEDED` (429): the month's allowance is gone. Stop, tell the user, and do not retry - it will not succeed again until the quota resets. `scripts/ktemia.py quota` still works and shows when that is.
-- `RATE_LIMIT_EXCEEDED` (429): too fast, not out of allowance. Wait for `Retry-After` and continue. Do not retry in a loop.
+- `RATE_LIMIT_EXCEEDED` (429): too fast, or more requests running at once than the plan allows (Free 2, Pro 10, Business 50); not out of allowance. Run searches one after another rather than all at once. Wait for `Retry-After` and continue. Do not retry in a loop.
 - `LOCATIONS_UNAVAILABLE` / `SEARCH_FAILED` / `DETAILS_FAILED` / `REVIEWS_UNAVAILABLE` (502): temporary. Retry the same request once.
 
 An unknown hotel id on reviews returns 200 with `totalReviews: 0`. Full list: https://www.ktemia.com/docs/api/#errors

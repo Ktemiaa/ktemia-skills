@@ -118,7 +118,7 @@ The script prints the API error and exits non-zero. Common codes:
 - `BOOKING_LINK_EXPIRED` (410): what the user sees if they open a `providerUrl` more than an hour after the search. Run the search again and give them a fresh link.
 - `MISSING_API_KEY` / `INVALID_API_KEY` (401): the key is missing or wrong.
 - `QUOTA_EXCEEDED` (429): the month's allowance is gone. Stop, tell the user, and do not retry - it will not succeed again until the quota resets. `scripts/ktemia.py quota` still works and shows when that is.
-- `RATE_LIMIT_EXCEEDED` (429): too fast, not out of allowance. Wait for `Retry-After` and continue. Do not retry in a loop.
+- `RATE_LIMIT_EXCEEDED` (429): too fast, or more requests running at once than the plan allows (Free 2, Pro 10, Business 50); not out of allowance. Run searches one after another rather than all at once. Wait for `Retry-After` and continue. Do not retry in a loop.
 
 Full list: https://www.ktemia.com/docs/api/#errors
 
