@@ -136,6 +136,10 @@ def search_body(args):
         "airlines": args.airlines.split(",") if args.airlines else None,
     }
     body.update({k: v for k, v in optional.items() if v is not None})
+    bags = {k: v for k, v in (("checked", args.checked_bags), ("carryOn", args.carry_on_bags)) if v}
+    if bags:
+        # Per traveller. Prices then include these bag fees for the whole trip.
+        body["bags"] = bags
     return body
 
 
@@ -162,6 +166,8 @@ def main():
     p.add_argument("--cabin", choices=["economy", "premiumEconomy", "business", "first"])
     p.add_argument("--max-stops", type=int, choices=[0, 1, 2])
     p.add_argument("--max-price", type=int, help="per person")
+    p.add_argument("--checked-bags", type=int, choices=[0, 1, 2], help="checked bags per traveller; prices then include their fees")
+    p.add_argument("--carry-on-bags", type=int, choices=[0, 1], help="carry-on bags per traveller; prices then include their fees")
     p.add_argument("--airlines", help="comma-separated airline codes")
     p.add_argument("--sort", choices=["bestValue", "price", "duration", "departure", "arrival"])
     p.add_argument("--country", help="market country code such as GB; prices come back in that country's native currency")

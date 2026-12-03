@@ -87,6 +87,8 @@ python3 scripts/ktemia.py search --leg LIS:BCN:2027-04-02 --leg BCN:FCO:2027-04-
 
 Other options: `--cabin economy|premiumEconomy|business|first`, `--children N`, `--max-price N` (per person), `--airlines NH,JL`, `--country GB` (market; prices come back in that country’s native currency, so GB is GBP, DE is EUR, US is USD. Do not send a currency field).
 
+Bags: if the user says they need bags, send `--checked-bags N` (0-2) and/or `--carry-on-bags 1`, **per traveller**. Every `price` and `totalPrice` then includes those bag fees for the whole trip (both directions of a round trip). Sellers that do not publish bag fees are left out, so expect fewer results. If the user wants prices "with luggage" but does not say how many bags, ask. Tell them the booking link opens the fare on the seller's site, where they add the bags before paying.
+
 The search returns a `searchToken`, valid for 60 minutes. It does not return flights.
 
 ### 3. Read results
