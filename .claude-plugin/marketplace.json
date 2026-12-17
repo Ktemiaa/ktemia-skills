@@ -10,9 +10,9 @@
     {
       "name": "ktemia",
       "source": "./",
-      "description": "Search and compare flights, rental cars, and hotels with the Ktemia API.",
+      "description": "Search and compare flights, rental cars, and hotels, and monitor hotel prices, with the Ktemia API.",
       "category": "travel",
-      "tags": ["flights", "cars", "hotels", "travel", "api"]
+      "tags": ["flights", "cars", "hotels", "travel", "api", "price-monitoring"]
     }
   ]
 }

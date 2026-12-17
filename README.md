@@ -7,8 +7,9 @@ Agent skills that search and compare flights, rental cars, and hotels with the [
 | `flight-search` | One-way, round trip, and multi-city fares | [Flights](https://www.ktemia.com/docs/api/flights/search/) |
 | `car-search`    | A hire at a city or airport               | [Cars](https://www.ktemia.com/docs/api/cars/search/)       |
 | `hotel-search`  | A stay, plus guest reviews                | [Hotels](https://www.ktemia.com/docs/api/hotels/search/)   |
+| `hotel-price-monitor` | One hotel's price over time, with a target-price alert | [Monitors](https://www.ktemia.com/docs/api/hotels/monitors/create/) |
 
-Each skill asks when a place or a date is missing, instead of guessing. Cars and hotels can also be narrowed to named booking sites, and cars to named rental agencies. Ktemia compares prices. It does not book the ticket, the car, or the room. The traveller books on the seller's site.
+Each skill asks when a place or a date is missing, instead of guessing. Cars and hotels can also be narrowed to named booking sites, and cars to named rental agencies. `hotel-price-monitor` follows one hotel for one stay: it re-checks the price on a schedule, keeps the history, and can email you when it reaches your target. Ktemia compares prices. It does not book the ticket, the car, or the room. The traveller books on the seller's site.
 
 The [Free plan](https://www.ktemia.com/pricing/) includes 100 API requests a month. The skills are also published on ClawHub: [flight-search](https://clawhub.ai/ktemiainc/flight-search), [car-search](https://clawhub.ai/ktemiainc/car-search), and [hotel-search](https://clawhub.ai/ktemiainc/hotel-search).
 
@@ -35,6 +36,7 @@ mkdir -p ~/.claude/skills
 cp -r ktemia-skills/skills/flight-search ~/.claude/skills/
 cp -r ktemia-skills/skills/car-search ~/.claude/skills/
 cp -r ktemia-skills/skills/hotel-search ~/.claude/skills/
+cp -r ktemia-skills/skills/hotel-price-monitor ~/.claude/skills/
 ```
 
 ### Codex
@@ -47,6 +49,7 @@ mkdir -p ~/.agents/skills
 cp -r ktemia-skills/skills/flight-search ~/.agents/skills/
 cp -r ktemia-skills/skills/car-search ~/.agents/skills/
 cp -r ktemia-skills/skills/hotel-search ~/.agents/skills/
+cp -r ktemia-skills/skills/hotel-price-monitor ~/.agents/skills/
 ```
 
 Restart Codex, then ask for a flight, a car, or a hotel. The skills call `api.ktemia.com`, so Codex may ask you to allow network access for those commands.
@@ -61,9 +64,10 @@ mkdir -p ~/.cursor/skills
 cp -r ktemia-skills/skills/flight-search ~/.cursor/skills/
 cp -r ktemia-skills/skills/car-search ~/.cursor/skills/
 cp -r ktemia-skills/skills/hotel-search ~/.cursor/skills/
+cp -r ktemia-skills/skills/hotel-price-monitor ~/.cursor/skills/
 ```
 
-The skills appear under **Customize → Skills**. Use them from Agent chat, or type `/flight-search`, `/car-search`, or `/hotel-search`.
+The skills appear under **Customize → Skills**. Use them from Agent chat, or type `/flight-search`, `/car-search`, `/hotel-search`, or `/hotel-price-monitor`.
 
 If you already installed them in `~/.agents/skills/` for Codex, Cursor finds them there too.
 
@@ -79,7 +83,7 @@ Every skill reads the same key from `KTEMIA_API_KEY`:
 export KTEMIA_API_KEY="your-key"
 ```
 
-How to get a key, and the plan limits, are on [authentication](https://www.ktemia.com/docs/api/#authentication) and [pricing](https://www.ktemia.com/pricing/). Every API call counts as one request: a search, each results page, each details call, and each page of hotel reviews.
+How to get a key, and the plan limits, are on [authentication](https://www.ktemia.com/docs/api/#authentication) and [pricing](https://www.ktemia.com/pricing/). Every API call counts as one request: a search, each results page, each details call, and each page of hotel reviews. A hotel price monitor spends one request each time it is checked, so one monitor checked daily is about 30 a month.
 
 ### Security
 
@@ -99,6 +103,10 @@ How to get a key, and the plan limits, are on [authentication](https://www.ktemi
 
 > A London hotel for that weekend, priced on Booking.com only.
 
+> Watch Pod Times Square for 12–14 March 2027 and email me if it drops under $350.
+
+> How has the price of the hotel I'm watching moved this week? Export it as CSV.
+
 ## Use the clients directly
 
 Each skill bundles a small Python client with no dependencies:
@@ -115,6 +123,10 @@ python3 skills/hotel-search/scripts/ktemia.py locations "London"
 python3 skills/hotel-search/scripts/ktemia.py search --location LOCATION_ID --checkin 2027-03-10 --checkout 2027-03-12
 python3 skills/hotel-search/scripts/ktemia.py search --location LOCATION_ID --checkin 2027-03-10 --checkout 2027-03-12 --providers "Booking.com"
 python3 skills/hotel-search/scripts/ktemia.py reviews HOTEL_ID
+
+python3 skills/hotel-price-monitor/scripts/ktemia.py find "Pod Times Square"
+python3 skills/hotel-price-monitor/scripts/ktemia.py watch --hotel HOTEL_ID --checkin 2027-03-12 --checkout 2027-03-14 --target-price 350 --email
+python3 skills/hotel-price-monitor/scripts/ktemia.py history MONITOR_ID --csv
 
 # Plan, rate limits, and requests left this month. Costs no quota.
 python3 skills/flight-search/scripts/ktemia.py quota

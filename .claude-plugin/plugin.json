@@ -1,8 +1,8 @@
 {
   "name": "ktemia",
   "displayName": "Ktemia",
-  "version": "0.4.1",
-  "description": "Search and compare flights, rental cars, and hotels with the Ktemia API. Each skill looks up the place, runs the search, and returns seller prices with booking links. Cars and hotels can be narrowed to named booking sites or rental agencies. Hotel reviews are included.",
+  "version": "0.5.0",
+  "description": "Search and compare flights, rental cars, and hotels with the Ktemia API. Each skill looks up the place, runs the search, and returns seller prices with booking links. Cars and hotels can be narrowed to named booking sites or rental agencies. Hotel reviews are included, and one hotel's price can be monitored over time with a target-price alert.",
   "author": {
     "name": "Ktemia",
     "email": "contact@ktemia.com",
@@ -18,6 +18,8 @@
     "car-rental",
     "hotels",
     "hotel-search",
+    "hotel-price-monitor",
+    "price-tracker",
     "travel",
     "airports",
     "skill",
