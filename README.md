@@ -146,19 +146,18 @@ python3 skills/flight-search/scripts/ktemia.py quota
 
 **For agents and tools**
 
-- [MCP server](https://www.ktemia.com/docs/mcp/): the same searches as seven MCP tools, if your client prefers tools to skills. `npx -y @ktemia/mcp` ([npm](https://www.npmjs.com/package/@ktemia/mcp)) or `uvx ktemia-mcp` ([PyPI](https://pypi.org/project/ktemia-mcp/)), source at [Ktemiaa/ktemia-mcp](https://github.com/Ktemiaa/ktemia-mcp)
+- [MCP server](https://www.ktemia.com/docs/mcp/): the same searches as thirteen MCP tools, including hotel price monitoring, if your client prefers tools to skills. `npx -y @ktemia/mcp` ([npm](https://www.npmjs.com/package/@ktemia/mcp)) or `uvx ktemia-mcp` ([PyPI](https://pypi.org/project/ktemia-mcp/)), source at [Ktemiaa/ktemia-mcp](https://github.com/Ktemiaa/ktemia-mcp)
 - [OpenAPI 3.1 spec](https://www.ktemia.com/openapi.json) · [AGENTS.md](https://www.ktemia.com/AGENTS.md) · [llms.txt](https://www.ktemia.com/llms.txt)
 - [Public Postman collection](https://www.postman.com/ktemia-411711/ktemia-api/overview) with every endpoint and example
 - Rated **A (86)** on Postman's [AI-Ready API Score](https://www.postman.com/ai/ai-ready-apis/company/ktemia)
 
 **Guides**
 
-- [Best travel API in 2026: which travel APIs you can get a key for](https://www.ktemia.com/blog/best-travel-api/)
-- [Google Flights API: there isn't an official one](https://www.ktemia.com/blog/google-flights-api/)
-- [Amadeus API vs Skyscanner API](https://www.ktemia.com/blog/amadeus-api-vs-skyscanner-api/)
-- [Hotel price API: every booking site in one call](https://www.ktemia.com/blog/hotel-price-api/)
-- [Car rental API: compare vehicles and prices](https://www.ktemia.com/blog/car-rental-api/)
-- [Flights in Cursor and Claude: MCP, skills, and instructions](https://www.ktemia.com/blog/flights-mcp/)
+- [Travel MCP server: flights, hotels, and cars](https://www.ktemia.com/blog/travel-mcp-server/) · [Flights MCP in Cursor and Claude](https://www.ktemia.com/blog/flights-mcp/)
+- [Flight search API](https://www.ktemia.com/blog/flight-search-api/) · [Google Flights API alternative](https://www.ktemia.com/blog/google-flights-api/) · [Kiwi Tequila API](https://www.ktemia.com/blog/kiwi-tequila-api/) · [Amadeus API vs Skyscanner API](https://www.ktemia.com/blog/amadeus-api-vs-skyscanner-api/)
+- [Hotel price API](https://www.ktemia.com/blog/hotel-price-api/) · [Hotel price drop alerts](https://www.ktemia.com/blog/hotel-price-drop-alerts/) · [Google Hotels API](https://www.ktemia.com/blog/google-hotels-api/) · [Booking.com API](https://www.ktemia.com/blog/booking-com-api/) · [Expedia API alternative](https://www.ktemia.com/blog/expedia-api-alternative/)
+- [Car rental API](https://www.ktemia.com/blog/car-rental-api/)
+- [Best travel API in 2026](https://www.ktemia.com/blog/best-travel-api/) · [Travel API pricing](https://www.ktemia.com/blog/travel-api-pricing/)
 
 ## About Ktemia
 
