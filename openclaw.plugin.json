@@ -1,0 +1,15 @@
+{
+  "id": "ktemia",
+  "name": "Ktemia",
+  "description": "Search and compare flights, hotels, and rental cars across 100+ sellers, with booking links, and follow one hotel's price over time.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  },
+  "categories": ["integrations"],
+  "recommendedPrompts": [
+    "Find the cheapest nonstop from New York to Paris on 10 March, back on the 17th.",
+    "Compare hotel prices in Lisbon for 3 nights from 14 Feb.",
+    "Watch the Hilton Reforma in Mexico City for 12 to 16 Feb and alert me under $700."
+  ]
+}
