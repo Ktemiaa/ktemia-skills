@@ -10,7 +10,7 @@
     ktemia.py history MONITOR_ID [--csv]
     ktemia.py check MONITOR_ID
     ktemia.py update MONITOR_ID [--target-price N | --clear-target] [--pause | --resume] ...
-    ktemia.py stop MONITOR_ID
+    ktemia.py stop MONITOR_ID [--yes]
     ktemia.py quota
 
 Reads the API key from KTEMIA_API_KEY. Prints JSON (or CSV for history --csv).
@@ -26,18 +26,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_API = "https://api.ktemia.com"
-
-
-def api_base():
-    """Return the API base URL. The key is only ever sent over HTTPS to ktemia.com."""
-    url = (os.environ.get("KTEMIA_API_URL") or DEFAULT_API).strip().rstrip("/")
-    parts = urllib.parse.urlsplit(url)
-    host = (parts.hostname or "").lower()
-    trusted = host == "ktemia.com" or host.endswith(".ktemia.com")
-    if parts.scheme != "https" or not trusted or parts.username or parts.password or parts.query or parts.fragment:
-        sys.exit("KTEMIA_API_URL must be an https:// URL on ktemia.com. Unset it to use " + DEFAULT_API + ".")
-    return url
+# Fixed, not configurable: the API key is only ever sent to this host.
+API = "https://api.ktemia.com"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -47,7 +37,6 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url, code, "Redirect refused (the API key is only sent to the API host)", headers, fp)
 
 
-API = api_base()
 OPENER = urllib.request.build_opener(NoRedirect)
 MONITOR_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
@@ -204,10 +193,17 @@ def main():
     for name, help_text in (
         ("show", "one monitor as it stands now"),
         ("check", "price a monitor now and record it (one request)"),
-        ("stop", "stop following a hotel and delete its history"),
     ):
         p = sub.add_parser(name, help=help_text)
         p.add_argument("monitor_id")
+
+    p = sub.add_parser("stop", help="stop following a hotel and delete its history (cannot be undone)")
+    p.add_argument("monitor_id")
+    p.add_argument(
+        "--yes",
+        action="store_true",
+        help="confirm the deletion; only pass this after the user has said yes to deleting this monitor",
+    )
 
     p = sub.add_parser("history", help="every recorded price, oldest first")
     p.add_argument("monitor_id")
@@ -260,6 +256,17 @@ def main():
     elif cmd == "check":
         out = summarize_monitor(call("POST", monitor_path(args.monitor_id, "/check")))
     elif cmd == "stop":
+        if not args.yes:
+            # Deleting removes the monitor and every recorded price, with no undo.
+            # Without --yes, show what would go and exit without deleting.
+            target = summarize_monitor(call("GET", monitor_path(args.monitor_id)))
+            print(json.dumps({
+                "deleted": False,
+                "wouldDelete": target,
+                "next": "Nothing was deleted. Ask the user to confirm, offer `history --csv` first, then run `stop "
+                + args.monitor_id + " --yes`. Use `update --pause` to stop checks and keep the history.",
+            }, indent=2, ensure_ascii=False))
+            sys.exit(2)
         out = call("DELETE", monitor_path(args.monitor_id))
     elif cmd == "history":
         params = {"since": args.since, "until": args.until, "format": "csv" if args.csv else None}

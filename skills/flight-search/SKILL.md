@@ -1,7 +1,7 @@
 ---
 name: flight-search
 description: Search and compare flights with the Ktemia flight search API - one-way, round trip, or multi-city - and return fares from each seller with booking links. Use when the user asks to find, compare, or price flights between places on specific dates, or to look up an airport or city code. Asks for missing details instead of guessing.
-version: 1.1.0
+version: 1.1.1
 allowed-tools: Bash(python3 scripts/ktemia.py:*)
 metadata:
   openclaw:
@@ -15,9 +15,6 @@ metadata:
       - name: KTEMIA_API_KEY
         required: true
         description: Ktemia API key from https://app.ktemia.com (Free plan includes 100 requests a month).
-      - name: KTEMIA_API_URL
-        required: false
-        description: Optional. Override the API base URL; must be https on ktemia.com, anything else is refused. Defaults to https://api.ktemia.com.
 ---
 
 # Flight search with the Ktemia API
@@ -144,7 +141,7 @@ curl "https://api.ktemia.com/key" -H "X-API-Key: $KTEMIA_API_KEY"
 ## Security
 
 - The API key is read from `KTEMIA_API_KEY` and sent only as the `X-API-Key` header, over HTTPS, to `https://api.ktemia.com`.
-- `scripts/ktemia.py` refuses any `KTEMIA_API_URL` that is not `https://` on `ktemia.com`, and never follows redirects, so the key cannot reach another host.
+- `scripts/ktemia.py` only talks to `https://api.ktemia.com`, which is fixed in the code and cannot be changed by configuration, and it never follows redirects, so the key cannot reach another host.
 - The script uses the Python standard library only. It reads no files and writes nothing to disk.
 
 ## Further reading

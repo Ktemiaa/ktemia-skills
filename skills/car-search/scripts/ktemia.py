@@ -19,18 +19,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_API = "https://api.ktemia.com"
-
-
-def api_base():
-    """Return the API base URL. The key is only ever sent over HTTPS to ktemia.com."""
-    url = (os.environ.get("KTEMIA_API_URL") or DEFAULT_API).strip().rstrip("/")
-    parts = urllib.parse.urlsplit(url)
-    host = (parts.hostname or "").lower()
-    trusted = host == "ktemia.com" or host.endswith(".ktemia.com")
-    if parts.scheme != "https" or not trusted or parts.username or parts.password or parts.query or parts.fragment:
-        sys.exit("KTEMIA_API_URL must be an https:// URL on ktemia.com. Unset it to use " + DEFAULT_API + ".")
-    return url
+# Fixed, not configurable: the API key is only ever sent to this host.
+API = "https://api.ktemia.com"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -40,7 +30,6 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url, code, "Redirect refused (the API key is only sent to the API host)", headers, fp)
 
 
-API = api_base()
 OPENER = urllib.request.build_opener(NoRedirect)
 
 

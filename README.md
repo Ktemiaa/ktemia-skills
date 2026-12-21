@@ -88,7 +88,7 @@ How to get a key, and the plan limits, are on [authentication](https://www.ktemi
 ### Security
 
 - The key is read from `KTEMIA_API_KEY` and sent only as the `X-API-Key` header, over HTTPS, to `https://api.ktemia.com`.
-- The bundled client refuses any `KTEMIA_API_URL` that is not `https://` on `ktemia.com`, and never follows redirects, so the key cannot reach another host.
+- The bundled client only talks to `https://api.ktemia.com`, fixed in the code, and never follows redirects, so the key cannot reach another host.
 - The clients use the Python standard library only. They read no files and write nothing to disk.
 
 ## Try it

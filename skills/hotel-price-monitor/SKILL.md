@@ -1,7 +1,7 @@
 ---
 name: hotel-price-monitor
 description: Track one hotel's price for one stay over time with the Ktemia API. Price a hotel now, start a monitor that re-checks it on a schedule, set a target price for an alert, read the price history or export it as CSV, and pause or stop it. Use when the user asks to watch, track, or monitor a hotel price, wants an alert when a stay gets cheaper, or asks how a hotel's price has moved. Asks for missing details instead of guessing.
-version: 1.0.0
+version: 1.1.0
 allowed-tools: Bash(python3 scripts/ktemia.py:*)
 metadata:
   openclaw:
@@ -15,16 +15,13 @@ metadata:
       - name: KTEMIA_API_KEY
         required: true
         description: Ktemia API key from https://app.ktemia.com (Free plan includes 100 requests a month and one monitor).
-      - name: KTEMIA_API_URL
-        required: false
-        description: Optional. Override the API base URL; must be https on ktemia.com, anything else is refused. Defaults to https://api.ktemia.com.
 ---
 
 # Hotel price monitoring with the Ktemia API
 
 A monitor is **one hotel and one stay**, re-priced on a schedule so the price has a history. Ktemia records the cheapest bookable option at each check, across every booking site it compares, and can email the user when the price reaches a target. It does not book: the traveller books on the seller's site.
 
-For searching a whole city, use the `hotel-search` skill. This skill starts from one known property.
+For searching a whole city, use a city hotel search (the `hotel-search` skill in this plugin, if it is installed). This skill starts from one known property.
 
 API reference: https://www.ktemia.com/docs/api/hotels/monitors/create/ · Setup guide: https://www.ktemia.com/blog/hotel-price-drop-alerts/
 
@@ -106,14 +103,15 @@ python3 scripts/ktemia.py update mon_2Xoiw0pb0tmP --clear-target
 python3 scripts/ktemia.py update mon_2Xoiw0pb0tmP --pause                # stops checks and their cost
 python3 scripts/ktemia.py update mon_2Xoiw0pb0tmP --resume
 python3 scripts/ktemia.py update mon_2Xoiw0pb0tmP --dashboard-only --digest none
-python3 scripts/ktemia.py stop   mon_2Xoiw0pb0tmP                        # deletes the monitor and its history
+python3 scripts/ktemia.py stop   mon_2Xoiw0pb0tmP                        # shows what would be deleted; deletes nothing
+python3 scripts/ktemia.py stop   mon_2Xoiw0pb0tmP --yes                  # deletes the monitor and its history
 ```
 
-`stop` cannot be undone. Confirm before running it, and offer `history --csv` first if the user may want the data. History is kept until 30 days after check-in (`keptUntil`), then removed.
+`stop` cannot be undone. Without `--yes` the script deletes nothing: it prints the monitor that would go and exits with status 2. Show that to the user, offer `history --csv` first if they may want the data, and add `--yes` only after they confirm deleting that monitor. If they only want the checks to stop, use `update --pause`, which keeps the history. History is kept until 30 days after check-in (`keptUntil`), then removed.
 
 ### Booking
 
-A monitor records prices, not booking links. When the user wants to book, run a fresh search with the `hotel-search` skill for the same stay and give them the seller's link from that search.
+A monitor records prices, not booking links. When the user wants to book, run a fresh city search for the same stay (the `hotel-search` skill in this plugin, if it is installed, or https://www.ktemia.com/docs/api/hotels/search/) and give them the seller's link from that search.
 
 ## Errors
 
@@ -145,8 +143,9 @@ curl https://api.ktemia.com/hotels/monitors -H "X-API-Key: $KTEMIA_API_KEY"
 curl "https://api.ktemia.com/hotels/monitors/$ID/history?format=csv" -H "X-API-Key: $KTEMIA_API_KEY"
 curl -X PATCH https://api.ktemia.com/hotels/monitors/$ID -H "X-API-Key: $KTEMIA_API_KEY" \
   -H "Content-Type: application/json" -d '{"status": "paused"}'
-curl -X DELETE https://api.ktemia.com/hotels/monitors/$ID -H "X-API-Key: $KTEMIA_API_KEY"
 ```
+
+Deleting a monitor is `DELETE /hotels/monitors/{id}`. It removes the monitor and its history with no undo, so it is left out here: use `stop --yes` above, after the user confirms.
 
 ## Also in the dashboard and MCP
 
@@ -155,5 +154,5 @@ Monitors belong to the account, not to one key. A monitor made here shows up in 
 ## Security
 
 - The API key is read from `KTEMIA_API_KEY` and sent only as the `X-API-Key` header, over HTTPS, to `https://api.ktemia.com`.
-- `scripts/ktemia.py` refuses any `KTEMIA_API_URL` that is not `https://` on `ktemia.com`, and never follows redirects, so the key cannot reach another host.
+- `scripts/ktemia.py` only talks to `https://api.ktemia.com`, which is fixed in the code and cannot be changed by configuration, and it never follows redirects, so the key cannot reach another host.
 - The script uses the Python standard library only. It reads no files and writes nothing to disk; `history --csv` prints to standard output.

@@ -1,7 +1,7 @@
 ---
 name: hotel-search
 description: Search and compare hotels with the Ktemia hotel API and return each seller's price, a booking link, and guest reviews. Use when the user asks to find, compare, or price a stay in a city on specific dates, to narrow prices to one booking site, or to read reviews of a hotel. Asks for missing details instead of guessing.
-version: 1.1.0
+version: 1.1.1
 allowed-tools: Bash(python3 scripts/ktemia.py:*)
 metadata:
   openclaw:
@@ -15,9 +15,6 @@ metadata:
       - name: KTEMIA_API_KEY
         required: true
         description: Ktemia API key from https://app.ktemia.com (Free plan includes 100 requests a month).
-      - name: KTEMIA_API_URL
-        required: false
-        description: Optional. Override the API base URL; must be https on ktemia.com, anything else is refused. Defaults to https://api.ktemia.com.
 ---
 
 # Hotel search with the Ktemia API
@@ -173,7 +170,7 @@ curl "https://api.ktemia.com/hotels/reviews?hotelId=$ID" -H "X-API-Key: $KTEMIA_
 ## Security
 
 - The API key is read from `KTEMIA_API_KEY` and sent only as the `X-API-Key` header, over HTTPS, to `https://api.ktemia.com`.
-- `scripts/ktemia.py` refuses any `KTEMIA_API_URL` that is not `https://` on `ktemia.com`, and never follows redirects, so the key cannot reach another host.
+- `scripts/ktemia.py` only talks to `https://api.ktemia.com`, which is fixed in the code and cannot be changed by configuration, and it never follows redirects, so the key cannot reach another host.
 - The script uses the Python standard library only. It reads no files and writes nothing to disk.
 
 ## Further reading
