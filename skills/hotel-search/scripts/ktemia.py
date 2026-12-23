@@ -3,7 +3,7 @@
 
     ktemia.py locations QUERY [--country CC]
     ktemia.py search --location LOCATION_ID --checkin YYYY-MM-DD --checkout YYYY-MM-DD
-                     [--providers "Booking.com,Expedia"]
+                     [--providers "Booking.com,Expedia"] [--property-types house,villa]
     ktemia.py results TOKEN
     ktemia.py details TOKEN RESULT_ID
     ktemia.py reviews HOTEL_ID [--page N]
@@ -194,6 +194,18 @@ def filter_ids(section, limit=12):
     return out[:limit] or None
 
 
+PROPERTY_TYPES = ("house", "apartment", "condo", "villa")
+
+
+def property_types(value):
+    """Parse --property-types: comma-separated kinds of home, lowercased."""
+    kinds = list(dict.fromkeys(part.strip().lower() for part in value.split(",") if part.strip()))
+    unknown = [kind for kind in kinds if kind not in PROPERTY_TYPES]
+    if unknown or not kinds:
+        raise argparse.ArgumentTypeError(f"use any of {', '.join(PROPERTY_TYPES)}, comma-separated")
+    return kinds
+
+
 def search_body(args):
     body = {
         "location": args.location,
@@ -210,6 +222,7 @@ def search_body(args):
         "freeCancellation": True if args.free_cancellation else None,
         "amenities": [part.strip().lower() for part in args.amenities.split(",")] if args.amenities else None,
         "providers": id_list(args.providers),
+        "propertyTypes": args.property_types,
         "sortBy": args.sort,
         "sortOrder": args.sort_order,
         "country": args.country,
@@ -239,6 +252,7 @@ def main():
     p.add_argument("--free-cancellation", action="store_true")
     p.add_argument("--amenities", help="comma-separated amenity ids, for example pool")
     p.add_argument("--providers", help="comma-separated booking-site ids from availableFilters.bookingSites, for example 'Booking.com,Expedia'. Up to 10")
+    p.add_argument("--property-types", type=property_types, help="only these kinds of home, comma-separated: house, apartment, condo, villa. Hotels are left out when set")
     p.add_argument("--sort", choices=["bestValue", "price", "rating", "stars", "distance"])
     p.add_argument("--sort-order", choices=["asc", "desc"])
     p.add_argument("--country", help="market country code such as GB; prices come back in that country's native currency")

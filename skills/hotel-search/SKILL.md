@@ -71,6 +71,12 @@ Other options: `--child-ages 4,7` (one age per child, 0–17, at most 8; send it
 
 `--providers` narrows a search to named booking sites. It needs ids from a previous results page, so it belongs on a **second** search — see "Filter by booking site" below. Do not guess the ids.
 
+`--property-types house,apartment,condo,villa` (any of them, comma-separated) keeps only those kinds of home and leaves hotels out. Use it when the user asks for a house, apartment, condo, villa, or a vacation rental. Without it, hotels usually fill the first pages even in cities with thousands of homes.
+
+```bash
+python3 scripts/ktemia.py search --location 29230 --checkin 2027-03-10 --checkout 2027-03-12 --property-types house,villa
+```
+
 `country` picks the market. Prices come back in that country's native currency: GB is GBP, DE is EUR, US is USD. Omit it for the US. Do not send a currency field.
 
 `sort` is `bestValue` (default), `price`, `rating`, `stars`, or `distance`. `--sort-order` changes `price` and `stars` only. `asc` is cheapest, or fewest stars, first. Rating is always highest first. Distance is always nearest first.
