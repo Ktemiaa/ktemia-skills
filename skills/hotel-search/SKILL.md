@@ -125,7 +125,7 @@ Each option quotes two amounts: `price` is before taxes and `total` includes the
 
 ### 6. More reviews
 
-Reviews need the hotel id and no search token. The id is `id` from results, or `hotelId` from a location whose type is `hotel`.
+Reviews need the hotel id and no search token. The id is `id` from results, or `hotelId` from a location that is a property (hotel, resort, guesthouse, and so on).
 
 ```bash
 python3 scripts/ktemia.py reviews 1072956080

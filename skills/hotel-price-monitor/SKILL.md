@@ -58,7 +58,7 @@ python3 scripts/ktemia.py find "Pod Times Square"
 # -> {"locations": [{"name": "Pod Times Square, New York, United States", "type": "hotel", "hotelId": "2961389"}]}
 ```
 
-Use the `hotelId` of a row whose `type` is `hotel`. A city or neighbourhood row has no `hotelId` and cannot be monitored. If several hotels match, **ask which one**. If the user only has a city, use the `hotel-search` skill first and come back with the hotel they pick.
+Use the `hotelId` of the row for that property. Hotels, resorts, guesthouses, hostels, apartments and other bookable properties all have one; a city, neighbourhood, landmark or Google place row has no `hotelId` and cannot be monitored. If several hotels match, **ask which one**. If the user only has a city, use the `hotel-search` skill first and come back with the hotel they pick.
 
 ### 2. Price it now (optional)
 
